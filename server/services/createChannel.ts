@@ -43,7 +43,7 @@ export async function createChannel(payload: ChannelCreateQuery): Promise<Channe
         );
     }
 
-    const newId = generateRandomId(24);
+    const newId = generateRandomId('UCtam-', 24);
     const now = Math.round(new Date().getTime() / 1000);
 
     const channel: ChannelDoc = {

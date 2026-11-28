@@ -1,7 +1,6 @@
-export function generateRandomId(length: number): string {
-    const prefix = 'tam-';
+export function generateRandomId(prefix: string, length: number): string {
     const randLen = Math.max(0, length - prefix.length);
-    const characters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789_';
+    const characters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789_-';
 
     const randomValues = new Uint32Array(randLen);
     if (randLen > 0) crypto.getRandomValues(randomValues);
