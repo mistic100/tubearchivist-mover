@@ -1,6 +1,9 @@
 import { Glob } from 'bun';
 import { join } from 'node:path';
 import { config } from '../config';
+import { CHANNEL_ID_REG, VIDEO_ID_REG } from '../constants';
+
+const TEMP_FILE_REG = new RegExp(`^${CHANNEL_ID_REG}/${VIDEO_ID_REG}.tmp.mp4$`);
 
 export async function listTempFiles(): Promise<string[]> {
     const glob = new Glob(`*/*.tmp.mp4`);
@@ -17,7 +20,7 @@ export async function listTempFiles(): Promise<string[]> {
 export async function deleteTempFile(filename: string): Promise<void> {
     console.log('Delete file', filename);
 
-    if (!/^[a-z0-9_-]+\/[a-z0-9_-]+\.tmp\.mp4$/i.test(filename)) {
+    if (!TEMP_FILE_REG.test(filename)) {
         throw new Error('Invalid request');
     }
 

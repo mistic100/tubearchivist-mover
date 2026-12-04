@@ -8,6 +8,7 @@ export interface Config {
     esUrl: string;
     esUser: string;
     esPassword: string;
+    unmanicUrl: string;
 }
 
 function required(name: string): string {
@@ -35,4 +36,5 @@ export const config: Config = {
     esUrl: required("ES_URL"),
     esUser: optional("ELASTIC_USER", "elastic"),
     esPassword: required("ELASTIC_PASSWORD"),
+    unmanicUrl: optional("UNMANIC_URL", ""),
 };

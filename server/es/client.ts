@@ -58,7 +58,7 @@ export async function count(index: string, body: Record<string, unknown>): Promi
 }
 
 /**
- * Fetch a document source by index/id.
+ * Fetch a document by index/id.
  */
 export async function get<T>(index: string, id: string): Promise<T | null> {
     try {
@@ -70,6 +70,18 @@ export async function get<T>(index: string, id: string): Promise<T | null> {
         }
         throw e;
     }
+}
+
+/**
+ * Fetch multiple documents by index/id.
+ */
+export async function mget<T>(index: string, ids: string[]): Promise<T[]> {
+    const res = await esFetch<{ docs: { _source?: T }[] }>(`${index}/_mget`, "POST", {
+        docs: ids.map(_id => ({ _id }))
+    });
+    return res.docs
+        .filter(({ _source }) => _source)
+        .map(({ _source }) => _source!);
 }
 
 /**

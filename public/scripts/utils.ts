@@ -81,3 +81,11 @@ export async function processImageFile(input: HTMLInputElement, THUMB_SIZE = 900
         reader.readAsDataURL(input.files![0]);
     });
 }
+
+export function truncate(str: string, len: number): string {
+    if (str.length > len) {
+        return str.substring(0, len) + '…';
+    } else {
+        return str;
+    }
+}

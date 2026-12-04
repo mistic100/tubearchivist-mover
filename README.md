@@ -20,6 +20,7 @@ A collection of tools to move, rename, import videos in your [TubeArchivist](htt
 - Create a new channel
 - Trim videos
 - Integrity checks
+- [Unmanic](https://github.com/Unmanic/unmanic) integration (shows pending tasks)
 
 ## Environment variables
 
@@ -34,6 +35,7 @@ A collection of tools to move, rename, import videos in your [TubeArchivist](htt
 | `ES_URL`           | **yes**  | —           | URL for your ElasticSearch instance.|
 | `ELASTIC_USER`     | no       | `elastic`   | Elasticsearch username.             |
 | `ELASTIC_PASSWORD` | **yes**  | —           | Elasticsearch password.             |
+| `UNMANIC_URL`      | no       | —           | URL of Unmanic.                     |
 
 ## Running locally
 

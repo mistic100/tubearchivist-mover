@@ -11,6 +11,7 @@ import './move-form';
 import './status-badges';
 import './ta-doctor';
 import './trim-form';
+import './unmanic-tasks';
 import { LoadableComponent } from './utils';
 
 const tabs = [
@@ -56,13 +57,17 @@ class TaApp extends HTMLElement {
                 <header class="wa-split">
                     <h1>TubeArchivist Mover</h1>
 
-                    <wa-dropdown id="menu-button">
-                        <wa-button variant="brand" slot="trigger" appearance="outlined">
-                            <wa-icon name="bars" label="Menu"></wa-icon>
-                        </wa-button>
+                    <div>
+                        <unmanic-tasks></unmanic-tasks>
 
-                        ${tabs.map(({ id, title }) => `<wa-dropdown-item value="${id}">${title}</wa-dropdown-item>`).join('')}
-                    </wa-dropdown>
+                        <wa-dropdown id="menu-button">
+                            <wa-button variant="brand" slot="trigger" appearance="outlined">
+                                <wa-icon name="bars" label="Menu"></wa-icon>
+                            </wa-button>
+
+                            ${tabs.map(({ id, title }) => `<wa-dropdown-item value="${id}">${title}</wa-dropdown-item>`).join('')}
+                        </wa-dropdown>
+                    </div>
                 </header>
 
                 <wa-tab-group placement="start">
@@ -93,7 +98,7 @@ class TaApp extends HTMLElement {
                 }
             }
             &:not(.smallscreen) {
-                wa-dropdown {
+                #menu-button {
                     display: none;
                 }
             }

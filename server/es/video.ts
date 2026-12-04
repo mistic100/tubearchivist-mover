@@ -1,12 +1,16 @@
 import { ChannelNameMismatchDoc } from 'types/ChannelNameMismatchDoc';
 import { VideoDoc } from 'types/VideoDoc';
 import { getAllChannels } from './channel';
-import { create, get, search, update, updateByQuery } from './client';
+import { create, get, mget, search, update, updateByQuery } from './client';
 
 export const VIDEO_INDEX = "ta_video";
 
 export async function getVideo(id: string): Promise<VideoDoc | null> {
     return get<VideoDoc>(VIDEO_INDEX, id);
+}
+
+export async function getVideos(ids: string[]): Promise<VideoDoc[]> {
+    return mget<VideoDoc>(VIDEO_INDEX, ids);
 }
 
 export async function listChannelVideoIds(channelId: string): Promise<string[]> {

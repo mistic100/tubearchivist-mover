@@ -26,6 +26,7 @@ import {
     handleTempFiles,
 } from './http/routes.doctor';
 import { handleCache, handleMedia } from './http/routes.misc';
+import { handleGetUnmanicTasks } from './http/routes.unamnic';
 
 const server = Bun.serve({
     port: config.port,
@@ -42,6 +43,8 @@ const server = Bun.serve({
         "/api/import": { POST: handleImport },
         "/api/move-video": { POST: handleMoveVideo },
         "/api/trim-video": { POST: handleTrimVideo },
+
+        "/api/unmanic/tasks": handleGetUnmanicTasks,
 
         "/api/doctor/media-url-mismatch": handleMediaUrlMismatch,
         "/api/doctor/media-url-mismatch/fix/:id": { POST: handleFixMediaUrlMismatch },
