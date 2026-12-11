@@ -36,6 +36,11 @@ class UnmanicTasks extends HTMLElement {
                 wa-button::part(button) {
                     width: var(--wa-form-control-height) !important;
                 }
+                wa-progress-ring {
+                    --size: 14px;
+                    --track-width: 2px;
+                    --indicator-width: 2px;
+                }
             }
         </style>
         `;
@@ -56,9 +61,14 @@ class UnmanicTasks extends HTMLElement {
             const item = document.createElement('wa-dropdown-item');
             item.innerHTML = `
                 ${truncate(task.title, 50)}
-                ${task.task_state === 'working'
-                    ? '<span slot="details"><wa-spinner></wa-spinner></span>'
-                    : '<span slot="details"><wa-icon name="circle-pause"></wa-icon></span>'}
+                <span slot="details">
+                    ${task.task_state === 'working'
+                        ? task.percent 
+                            ? `<wa-progress-ring value="${task.percent}"></wa-progress-ring>`
+                            : '<wa-spinner></wa-spinner>'
+                        : '<wa-icon name="circle-pause"></wa-icon>'
+                    }
+                </span>
             `;
             this.list.appendChild(item);
         });

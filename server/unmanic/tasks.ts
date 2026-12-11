@@ -16,6 +16,9 @@ export async function getUnmanicTasks(): Promise<UnmanicTask[]> {
         const working = await unmanicFetch<{
             workers_status: Array<{
                 current_file: string;
+                subprocess?: {
+                    percent?: string;
+                };
             }>;
         }>('workers/status', 'GET');
 
@@ -26,6 +29,7 @@ export async function getUnmanicTasks(): Promise<UnmanicTask[]> {
                 tasks.push({
                     youtube_id: matches[1],
                     task_state: 'working',
+                    percent: item.subprocess?.percent,
                 });
             }
         });
