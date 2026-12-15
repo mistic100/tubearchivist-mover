@@ -56,7 +56,7 @@ export async function editChannel(channelId: string, payload: ChannelEditQuery):
     }
 
     await updateChannel(channelId, partial);
-    const updatedVideos = await updateChannelOnVideos(channelId, payload);
+    const updatedVideos = await updateChannelOnVideos(channelId, partial);
 
     return { updatedVideos };
 }

@@ -28,8 +28,8 @@ class CreateChannelForm extends HTMLElement {
             <br />
             <wa-textarea name="channelDescription" label="Description (optional)" rows="4"></wa-textarea>
             <br />
-            <label>Thumbnail (optional)</label>
-            <input type="file" name="thumb" accept="image/png,image/jpeg" />
+            <label>Thumbnail</label>
+            <input type="file" name="thumb" required accept="image/png,image/jpeg" />
             <br />
             <wa-button type="submit" variant="brand">Create channel</wa-button>
         </form>
@@ -47,7 +47,7 @@ class CreateChannelForm extends HTMLElement {
         const channelName = (formData.get('channelName') as string).trim();
         const channelDescription = (formData.get('channelDescription') as string).trim();
 
-        if (!channelName) {
+        if (!channelName || !this.fileInput.files?.length) {
             this.showAlert('danger', 'Channel name and thumbnail are required.');
             return;
         }

@@ -1,3 +1,4 @@
+import { ChannelDoc } from 'types/ChannelDoc';
 import { ChannelNameMismatchDoc } from 'types/ChannelNameMismatchDoc';
 import { VideoDoc } from 'types/VideoDoc';
 import { getAllChannels } from './channel';
@@ -56,25 +57,33 @@ export async function createVideo(
 }
 
 /**
- * Update channel name and description on every video belonging to a channel.
+ * Update channel details on every video belonging to a channel.
  * Returns the number of videos updated.
  */
 export async function updateChannelOnVideos(
     channelId: string,
-    params: { channelName: string, channelDescription: string }
+    channel: Partial<ChannelDoc>
 ): Promise<number> {
+    const source = [
+        "ctx._source.channel.channel_name = params.name;",
+        "ctx._source.channel.channel_description = params.description;"
+    ];
+    const params: any = {
+        name: channel.channel_name,
+        description: channel.channel_description,
+    };
+
+    if (channel.channel_thumb_url !== undefined) {
+        params.thumbUrl = channel.channel_thumb_url;
+        source.push("ctx._source.channel.channel_thumb_url = params.thumbUrl;");
+    }
+
     return updateByQuery(VIDEO_INDEX, {
         query: { term: { "channel.channel_id": channelId } },
         script: {
-            source: [
-                "ctx._source.channel.channel_name = params.name;",
-                "ctx._source.channel.channel_description = params.description;"
-            ].join(' '),
+            source: source.join(' '),
             lang: "painless",
-            params: {
-                name: params.channelName,
-                description: params.channelDescription
-            },
+            params,
         },
     });
 }
