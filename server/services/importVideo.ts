@@ -205,7 +205,7 @@ async function generateThumbnail(newId: string, probe: FFprobeResult, sourceFile
             await $`ffmpeg -i "${sourceFile}" -vf "select=eq(n\\,${frame}),scale=1280:-2" -frames:v 1 -q:v 2 "${destinationThumb}"`;
             return {
                 path: destinationThumb,
-                url: `${config.taHost}/cache/videos/${newId[0]}/${newId}.jpg`,
+                url: `${config.taHost}/media/thumb/video/${newId}.jpg`,
             };
         } else {
             console.warn(`Cannot generate thumbnail`);

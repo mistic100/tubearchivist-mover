@@ -18,7 +18,7 @@ export async function uploadThumbnail(channelId: string, channelThumbBase64: str
         await mkdir(destDir, { recursive: true });
         const destPath = join(destDir, `${channelId}_thumb.jpg`);
         await writeFile(destPath, Buffer.from(base64, 'base64'));
-        return `${config.taHost}/cache/channels/${channelId}_thumb.jpg`;
+        return `${config.taHost}/media/thumb/channel/${channelId}/thumb.jpg`;
     } catch (err) {
         console.error('Failed to store channel thumbnail', err);
         return undefined;
