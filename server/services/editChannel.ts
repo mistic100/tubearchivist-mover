@@ -1,3 +1,4 @@
+import { omit } from 'lodash';
 import { ChannelDoc } from 'types/ChannelDoc';
 import { ChannelEditQuery } from 'types/ChannelEditQuery';
 import { ChannelEditResult } from 'types/ChannelEditResult';
@@ -29,7 +30,7 @@ export class EditError extends Error {
 }
 
 export async function editChannel(channelId: string, payload: ChannelEditQuery): Promise<ChannelEditResult> {
-    console.log('Edit channel', payload);
+    console.log('Edit channel', omit(payload, 'channelThumbBase64'));
 
     if (!channelId || !payload.channelName) {
         throw new EditError(

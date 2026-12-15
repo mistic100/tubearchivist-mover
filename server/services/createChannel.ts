@@ -1,3 +1,4 @@
+import { omit } from 'lodash';
 import { ChannelCreateQuery } from 'types/ChannelCreateQuery';
 import { ChannelDoc } from 'types/ChannelDoc';
 import { config } from '../config';
@@ -29,7 +30,7 @@ export class CreateError extends Error {
 }
 
 export async function createChannel(payload: ChannelCreateQuery): Promise<ChannelDoc & { url: string }> {
-    console.log('Create channel', payload);
+    console.log('Create channel', omit(payload, 'channelThumbBase64'));
 
     if (!payload.channelName) {
         throw new CreateError('INVALID_INPUT', 'Missing channelName');
