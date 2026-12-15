@@ -1,5 +1,5 @@
 import { $ } from "bun";
-import { mkdir, readdir, rename } from "node:fs/promises";
+import { mkdir, readdir, rename, unlink } from "node:fs/promises";
 import { dirname, extname, join } from "node:path";
 import { ImportQuery } from 'types/ImportQuery';
 import { VideoDoc } from 'types/VideoDoc';
@@ -102,7 +102,7 @@ export async function importVideo(payload: ImportQuery): Promise<VideoDoc & { ur
 
     console.log(`New ID is "${newId}"`);
 
-    await generateThumbnail(newId, probe, sourceFile);
+    const thumbnail = await generateThumbnail(newId, probe, sourceFile);
 
     try {
         const destinationFile = join(config.dataDir, channel.channel_id, newId + extname(sourceFile));
@@ -110,6 +110,10 @@ export async function importVideo(payload: ImportQuery): Promise<VideoDoc & { ur
         await mkdir(dirname(destinationFile), { recursive: true });
         await rename(sourceFile, destinationFile);
     } catch (err) {
+        if (thumbnail.path) {
+            await unlink(thumbnail.path);
+        }
+
         throw new ImportError(
             "MOVE_FAILED",
             `Move failed: ${err instanceof Error ? err.message : String(err)}`
@@ -124,7 +128,7 @@ export async function importVideo(payload: ImportQuery): Promise<VideoDoc & { ur
         "tags": [],
         "title": payload.title,
         "vid_last_refresh": now,
-        "vid_thumb_url": "",
+        "vid_thumb_url": thumbnail.url,
         "vid_type": "videos",
         "youtube_id": newId,
         "description": "",
@@ -188,7 +192,10 @@ async function getFFprobeData(sourceFile: string): Promise<FFprobeResult> {
     }
 }
 
-async function generateThumbnail(newId: string, probe: FFprobeResult, sourceFile: string) {
+async function generateThumbnail(newId: string, probe: FFprobeResult, sourceFile: string): Promise<{
+    path: string | null;
+    url: string;
+}> {
     try {
         const destinationThumb = join(config.cacheDir, 'videos', newId[0], newId + '.jpg');
         const frame = Math.round(probe.streams.find(s => s.codec_type === 'video')!.nb_frames * 0.1);
@@ -196,10 +203,19 @@ async function generateThumbnail(newId: string, probe: FFprobeResult, sourceFile
         if (isFinite(frame)) {
             console.log(`Generate thumbnail`, destinationThumb);
             await $`ffmpeg -i "${sourceFile}" -vf "select=eq(n\\,${frame}),scale=1280:-2" -frames:v 1 -q:v 2 "${destinationThumb}"`;
+            return {
+                path: destinationThumb,
+                url: `${config.taHost}/cache/videos/${newId[0]}/${newId}.jpg`,
+            };
         } else {
             console.warn(`Cannot generate thumbnail`);
         }
     } catch (err) {
         console.error(`Failed to generate thumbnail: ${err instanceof Error ? err.message : String(err)}`);
     }
+
+    return {
+        path: null,
+        url: `${config.taHost}/img/default-channel-art.jpg`,
+    };
 }
